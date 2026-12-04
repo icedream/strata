@@ -8,7 +8,7 @@
 # <build>/strata_geometry/strata/core/geometry_selected.hpp names the chosen file and its directory goes first on the include
 # path (geometry.hpp picks it up with __has_include).  Included by CMakeLists.txt, metal/CMakeLists.txt and sycl/CMakeLists.txt
 # before any target is declared.
-set(STRATA_GEOMETRY "flash_next" CACHE STRING "model shape the kernels are compiled for: a header in include/strata/core/geometries")
+set(STRATA_GEOMETRY "q4_lite" CACHE STRING "model shape the kernels are compiled for: a header in include/strata/core/geometries")
 set(STRATA_GEOMETRY_FILE "" CACHE FILEPATH "a geometry header outside the tree (overrides STRATA_GEOMETRY)")
 
 get_filename_component(_strata_geo_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
