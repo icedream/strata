@@ -83,6 +83,7 @@ COPY . .
 ARG HIP_ARCHITECTURES=gfx1100
 ARG BUILD_VISION=none            # none | cpu | gpu
 ARG BUILD_INKLING=0              # 1 also builds strata-inkling (Inkling-2-Mini) from the same build tree
+ARG BUILD_LOOP=0                 # 1 compiles the looped-core adapter (--loop-adapter) into this geometry
 # The hipBLASLt the shipped tuning table was calibrated for. The build stops if the base
 # image carries a different one, rather than silently losing the tuned prefill path.
 ARG EXPECTED_HIPBLASLT=1.2.2
@@ -147,7 +148,7 @@ PYEOF
 # (build_vision_hip, setup.py:4431): it names the program strata-vision-hip, needs
 # STRATA_VISION_HIP_ARCHS, and refuses STRATA_VISION_CUDA next to STRATA_VISION_HIP
 # (tools/vision/CMakeLists.txt:22,28) - the two are different programs now.
-RUN HIP_ARCHITECTURES="$HIP_ARCHITECTURES" BUILD_VISION="$BUILD_VISION" .venv/bin/python - <<'PYEOF'
+RUN HIP_ARCHITECTURES="$HIP_ARCHITECTURES" BUILD_VISION="$BUILD_VISION" STRATA_LOOPED_CORE="$BUILD_LOOP" .venv/bin/python - <<'PYEOF'
 import os, setup
 
 archs = [a for a in os.environ.get("HIP_ARCHITECTURES", "gfx1100").replace(",", ";").split(";") if a]
